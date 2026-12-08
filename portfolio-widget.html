@@ -311,8 +311,7 @@ body {
 
 
 
-/* projects card */
-
+/* projects */
 
 .item:nth-child(2) {
 
@@ -325,21 +324,6 @@ body {
     #FFF5DD
   );
 
-
-}
-
-
-
-/* responsive */
-
-
-@media(max-width:320px){
-
-  .widget {
-
-    max-width:100%;
-
-  }
 
 }
 
@@ -396,7 +380,6 @@ Career
 
 
 
-
 <div class="item">
 
 
@@ -425,7 +408,6 @@ class="value highlight">
 
 
 
-
 <div class="item">
 
 
@@ -448,7 +430,6 @@ Skills
 
 
 </div>
-
 
 
 
@@ -494,66 +475,70 @@ Coffee
 <script>
 
 
+// Vercel API 주소 입력
+const API_URL =
+"https://notion-widget-psi-gray.vercel.app/api/projects";
+
+
+
 async function loadProjects(){
 
 
-  const projectCount =
-  document.getElementById(
-    "projectCount"
-  );
-
-
-  try {
-
-
-    const response =
-    await fetch("/api/projects");
-
-
-    if(!response.ok){
-
-      throw new Error(
-        "API Error : "
-        + response.status
-      );
-
-    }
+const projectCount =
+document.getElementById(
+"projectCount"
+);
 
 
 
-    const data =
-    await response.json();
+try {
+
+
+const response =
+await fetch(API_URL);
 
 
 
-    console.log(
-      "Projects:",
-      data
-    );
+if(!response.ok){
+
+throw new Error(
+"API Error : "
++ response.status
+);
+
+}
 
 
 
-    projectCount.textContent =
-    typeof data.count === "number"
-      ? data.count
-      : 0;
+const data =
+await response.json();
 
 
 
-  } catch(error){
+projectCount.textContent =
+typeof data.count === "number"
+? data.count
+: 0;
 
 
-    console.error(
-      "Project Load Error:",
-      error
-    );
+
+}
+
+catch(error){
 
 
-    projectCount.textContent =
-    0;
+console.error(
+"Project Load Error:",
+error
+);
 
 
-  }
+projectCount.textContent =
+0;
+
+
+
+}
 
 
 }
@@ -561,6 +546,7 @@ async function loadProjects(){
 
 
 loadProjects();
+
 
 
 </script>
