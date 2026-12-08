@@ -3,13 +3,13 @@ export default async function handler(req, res) {
   try {
 
     const response = await fetch(
-      `https://api.notion.com/v1/databases/${process.env.NOTION_DATABASE_ID}/query`,
+      `https://api.notion.com/v1/data_sources/${process.env.NOTION_DATABASE_ID}/query`,
       {
         method: "POST",
 
         headers: {
           "Authorization": `Bearer ${process.env.NOTION_TOKEN}`,
-          "Notion-Version": "2022-06-28",
+          "Notion-Version": "2025-09-03",
           "Content-Type": "application/json"
         }
       }
