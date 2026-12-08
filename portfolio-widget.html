@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio Widget</title>
+
+
+<style>
+
+:root {
+
+  --bg:#F7F5EF;
+  --card:#FFFFFF;
+
+  --sage:#CAD9BA;
+  --mint:#DDE6D4;
+
+  --butter:#F2CA7E;
+  --cream:#F2DAAC;
+
+  --text:#403B34;
+  --sub:#8B857C;
+
+  --border:#ECE5D8;
+
+}
+
+
+
+* {
+  box-sizing:border-box;
+}
+
+
+
+body {
+
+  margin:0;
+
+  padding:10px;
+
+  font-family:
+  Pretendard,
+  -apple-system,
+  BlinkMacSystemFont,
+  sans-serif;
+
+  background:transparent;
+
+}
+
+
+
+/* widget */
+
+
+.widget {
+
+  position:relative;
+
+  overflow:hidden;
+
+
+  width:100%;
+
+  max-width:290px;
+
+
+  padding:20px;
+
+
+  border-radius:28px;
+
+
+  background:
+
+  linear-gradient(
+    145deg,
+    #F7F5EF,
+    #FFFFFF
+  );
+
+
+  border:1px solid var(--border);
+
+
+  box-shadow:
+
+  0 10px 25px
+  rgba(60,50,30,.06);
+
+}
+
+
+
+/* soft decoration */
+
+
+.widget::before {
+
+  content:"";
+
+  position:absolute;
+
+
+  width:110px;
+
+  height:110px;
+
+
+  right:-45px;
+
+  top:-45px;
+
+
+  border-radius:50%;
+
+
+  background:var(--sage);
+
+
+  opacity:.35;
+
+}
+
+
+
+.widget::after {
+
+  content:"";
+
+
+  position:absolute;
+
+
+  width:80px;
+
+  height:80px;
+
+
+  left:-35px;
+
+  bottom:-35px;
+
+
+  border-radius:50%;
+
+
+  background:var(--butter);
+
+
+  opacity:.25;
+
+}
+
+
+
+
+.content {
+
+  position:relative;
+
+  z-index:1;
+
+}
+
+
+
+
+/* title */
+
+
+.title {
+
+  margin-bottom:18px;
+
+
+  font-size:18px;
+
+
+  font-weight:800;
+
+
+  letter-spacing:-.3px;
+
+
+  color:var(--text);
+
+}
+
+
+
+
+/* items */
+
+
+.list {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:9px;
+
+}
+
+
+
+.item {
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+
+  padding:11px 13px;
+
+
+  border-radius:18px;
+
+
+  background:
+
+  rgba(255,255,255,.85);
+
+
+  border:
+
+  1px solid rgba(236,229,216,.8);
+
+
+  transition:.2s;
+
+}
+
+
+
+.item:hover {
+
+  transform:translateY(-2px);
+
+}
+
+
+
+
+
+.label {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+
+  font-size:13px;
+
+
+  color:var(--sub);
+
+
+}
+
+
+
+.icon {
+
+  width:18px;
+
+
+  text-align:center;
+
+
+  font-size:13px;
+
+
+  opacity:.65;
+
+}
+
+
+
+
+.value {
+
+  font-size:19px;
+
+
+  font-weight:800;
+
+
+  letter-spacing:-.5px;
+
+
+  color:var(--text);
+
+}
+
+
+
+.highlight {
+
+  color:#D39A35;
+
+}
+
+
+
+/* project accent */
+
+
+.item:nth-child(2) {
+
+
+  background:
+
+  linear-gradient(
+    135deg,
+    #FFFFFF,
+    #FFF5DD
+  );
+
+
+}
+
+
+
+/* responsive */
+
+
+@media(max-width:320px){
+
+  .widget {
+
+    max-width:100%;
+
+  }
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="widget">
+
+
+<div class="content">
+
+
+<div class="title">
+
+Portfolio
+
+</div>
+
+
+
+<div class="list">
+
+
+<div class="item">
+
+
+<div class="label">
+
+<span class="icon">
+👤
+</span>
+
+Career
+
+</div>
+
+
+<div class="value">
+
+4Y
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="item">
+
+
+<div class="label">
+
+<span class="icon">
+📁
+</span>
+
+Projects
+
+</div>
+
+
+<div
+id="projectCount"
+class="value highlight">
+
+--
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="item">
+
+
+<div class="label">
+
+<span class="icon">
+💻
+</span>
+
+Skills
+
+</div>
+
+
+<div class="value">
+
+8
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="item">
+
+
+<div class="label">
+
+<span class="icon">
+☕
+
+</span>
+
+Coffee
+
+</div>
+
+
+<div class="value">
+
+∞
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+async function loadProjects(){
+
+
+const projectCount =
+document.getElementById(
+"projectCount"
+);
+
+
+
+try {
+
+
+const response =
+await fetch(
+"/api/projects"
+);
+
+
+const data =
+await response.json();
+
+
+
+projectCount.textContent =
+data.count;
+
+
+
+}
+
+catch(error){
+
+
+projectCount.textContent =
+"-";
+
+
+console.error(error);
+
+
+}
+
+
+}
+
+
+
+loadProjects();
+
+
+</script>
+
+
+</body>
+</html>
