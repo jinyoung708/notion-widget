@@ -24,7 +24,7 @@
   --text:#403B34;
   --sub:#8B857C;
 
-  --border:#ECE5D8;
+  --border:#ededed;
 
 }
 
@@ -63,24 +63,16 @@ body {
   overflow:hidden;
 
 
-  width:100%;
-
-  max-width:290px;
+  width:90%;
 
 
-  padding:20px;
+  padding:26px;
 
 
-  border-radius:28px;
+  border-radius:22px;
 
 
-  background:
-
-  linear-gradient(
-    145deg,
-    #F7F5EF,
-    #FFFFFF
-  );
+  baground: url('./images/miffy.jpg') no-repeat 0 0/cover;
 
 
   border:1px solid var(--border);
@@ -92,72 +84,6 @@ body {
   rgba(60,50,30,.06);
 
 }
-
-
-
-
-/* decoration */
-
-
-.widget::before {
-
-  content:"";
-
-  position:absolute;
-
-
-  width:110px;
-
-  height:110px;
-
-
-  right:-45px;
-
-  top:-45px;
-
-
-  border-radius:50%;
-
-
-  background:var(--sage);
-
-
-  opacity:.35;
-
-}
-
-
-
-.widget::after {
-
-  content:"";
-
-
-  position:absolute;
-
-
-  width:80px;
-
-  height:80px;
-
-
-  left:-35px;
-
-  bottom:-35px;
-
-
-  border-radius:50%;
-
-
-  background:var(--butter);
-
-
-  opacity:.25;
-
-}
-
-
-
 
 .content {
 
@@ -219,10 +145,10 @@ body {
   justify-content:space-between;
 
 
-  padding:11px 13px;
+  padding:11px 15px;
 
 
-  border-radius:18px;
+  border-radius:30px;
 
 
   background:
@@ -288,7 +214,7 @@ body {
 
 .value {
 
-  font-size:19px;
+  font-size:16px;
 
 
   font-weight:800;
