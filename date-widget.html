@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notion Date Widget</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:transparent;
+    overflow:hidden;
+    font-family:'Anton',sans-serif;
+}
+
+.container{
+    display:flex;
+    gap:18px;
+}
+
+.card{
+
+    width:180px;
+    height:260px;
+
+    background:#000;
+
+    border-radius:28px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.line{
+
+    position:absolute;
+
+    top:50%;
+
+    left:0;
+
+    width:100%;
+
+    height:2px;
+
+    background:#ffffff55;
+
+}
+
+.number{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-56%);
+
+    color:white;
+
+    font-size:120px;
+
+    line-height:1;
+
+    letter-spacing:-4px;
+
+}
+
+.label{
+
+    position:absolute;
+
+    right:18px;
+
+    bottom:14px;
+
+    color:white;
+
+    font-size:20px;
+
+    letter-spacing:1px;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="line"></div>
+
+        <div class="number" id="month">12</div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="line"></div>
+
+        <div class="number" id="day">08</div>
+
+        <div class="label" id="weekday">TUESDAY</div>
+
+    </div>
+
+</div>
+
+<script>
+
+const weekdays = [
+"Sunday",
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday"
+];
+
+function updateDate(){
+
+    const today = new Date();
+
+    const month = String(today.getMonth()+1).padStart(2,"0");
+
+    const day = String(today.getDate()).padStart(2,"0");
+
+    const weekday = weekdays[today.getDay()].toUpperCase();
+
+    document.getElementById("month").textContent = month;
+    document.getElementById("day").textContent = day;
+    document.getElementById("weekday").textContent = weekday;
+
+}
+
+updateDate();
+
+// 자정이 지나면 자동 변경
+setInterval(updateDate,60000);
+
+</script>
+
+</body>
+</html>
